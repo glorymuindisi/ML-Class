@@ -1,0 +1,136 @@
+{
+  "milestone": "Lab 8 baseline & quantization metrics",
+  "backend": "fbgemm",
+  "manual_quantization_mse": {
+    "tensor_name": "net.3.weight (Conv2d 64x32x3x3)",
+    "shape": [
+      64,
+      32,
+      3,
+      3
+    ],
+    "symmetric_8bit_formula": "max(abs(w)) / 127, zero_point = 0",
+    "scales_8bit": {
+      "max_abs_over_127": 0.001951515087931175,
+      "zero_point": 0
+    },
+    "per_tensor_mse": {
+      "8": 3.166509827678965e-07,
+      "4": 0.00010508348350413144,
+      "2": 0.0022514674346894026
+    },
+    "per_channel_mse": {
+      "8": 1.1112030762205904e-07,
+      "4": 3.634788663475774e-05,
+      "2": 0.0015652382280677557
+    }
+  },
+  "dynamic_quantization": {
+    "backend": "fbgemm",
+    "accuracy_pct": 85.95,
+    "size_kb": 279.861328125,
+    "latency_ms": {
+      "p50_ms": 1.3458,
+      "p95_ms": 2.8162449999999994,
+      "p99_ms": 3.3810650000000035,
+      "mean_ms": 1.5607149999999999
+    }
+  },
+  "static_quantization": {
+    "backend": "fbgemm",
+    "calibration_samples": 500,
+    "calibration_rationale": "A 500-sample calibration subset from the real training distribution captures actual feature activation ranges, sparsity, and outliers so static scale/zero-point parameters do not clip or distort real inference inputs.",
+    "accuracy_pct": 85.93,
+    "size_kb": 232.0625,
+    "latency_ms": {
+      "p50_ms": 0.8174999999999999,
+      "p95_ms": 2.041165,
+      "p99_ms": 3.06071500000001,
+      "mean_ms": 0.9769960000000001
+    }
+  },
+  "onnx_validation": {
+    "onnx_path": "lab08\\results\\lab08_cnn.onnx",
+    "max_abs_diff": 9.5367431640625e-07,
+    "tolerance": 0.0001,
+    "within_1e_4": true,
+    "onnxruntime_latency_ms": {
+      "p50_ms": 0.19805,
+      "p95_ms": 0.31778,
+      "p99_ms": 0.7358110000000005,
+      "mean_ms": 0.21587599999999998
+    }
+  },
+  "variant_comparison": {
+    "backend": "fbgemm",
+    "variants": [
+      {
+        "variant": "baseline",
+        "accuracy_pct": 85.94,
+        "latency_p50_ms": 0.9294499999999999,
+        "latency_p95_ms": 1.2217699999999998,
+        "size_kb": 882.296875
+      },
+      {
+        "variant": "pruned",
+        "accuracy_pct": 83.56,
+        "latency_p50_ms": 0.937,
+        "latency_p95_ms": 1.1883649999999997,
+        "size_kb": 882.296875
+      },
+      {
+        "variant": "distilled",
+        "accuracy_pct": 84.18,
+        "latency_p50_ms": 0.8211999999999999,
+        "latency_p95_ms": 1.1197299999999997,
+        "size_kb": 224.796875
+      },
+      {
+        "variant": "dynamic_quant",
+        "accuracy_pct": 85.95,
+        "latency_p50_ms": 1.2262,
+        "latency_p95_ms": 1.65444,
+        "size_kb": 279.861328125
+      },
+      {
+        "variant": "static_quant",
+        "accuracy_pct": 85.93,
+        "latency_p50_ms": 1.2733499999999998,
+        "latency_p95_ms": 5.11456,
+        "size_kb": 232.0625
+      },
+      {
+        "variant": "pruned+quant",
+        "accuracy_pct": 83.63,
+        "latency_p50_ms": 1.20695,
+        "latency_p95_ms": 1.524915,
+        "size_kb": 279.861328125
+      },
+      {
+        "variant": "distilled+quant",
+        "accuracy_pct": 84.19,
+        "latency_p50_ms": 0.8549499999999999,
+        "latency_p95_ms": 1.0886899999999995,
+        "size_kb": 74.236328125
+      }
+    ],
+    "deployment_recommendations": {
+      "Cloud": {
+        "recommended_variant": "static_quant",
+        "reason": "High throughput and compact memory footprint with minimal accuracy loss under batch/server workloads."
+      },
+      "Edge": {
+        "recommended_variant": "pruned+quant",
+        "reason": "Balances low latency, smaller model size, and strong accuracy on resource-constrained edge CPUs."
+      },
+      "Mobile": {
+        "recommended_variant": "dynamic_quant",
+        "reason": "Fast on-device CPU execution and reduced linear weight footprint without complex calibration pipelines."
+      },
+      "TinyML": {
+        "recommended_variant": "distilled+quant",
+        "reason": "Smallest student capacity combined with quantization fits tight microcontroller flash/RAM budgets."
+      }
+    }
+  }
+}

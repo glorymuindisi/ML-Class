@@ -1,0 +1,14 @@
+{
+  "training_1_epoch": {
+    "seconds": 37.03379090013914,
+    "energy_kwh": 0.00017371258338993515,
+    "emissions_kgco2": 0.00010999967175484186
+  },
+  "inference_30k_samples": {
+    "seconds": 15.548346699913964,
+    "energy_kwh": 7.291740481935499e-05,
+    "emissions_kgco2": 4.617334241895052e-05
+  },
+  "inference_per_sample_kwh": 2.4305801606451665e-09,
+  "note": "Estimates: CodeCarbon infers CPU power from TDP/utilisation models (RAPL if available), not a wall-socket meter; excludes PSU losses, display, idle baseline and embodied carbon; carbon uses a national average grid intensity, not real-time; short runs have coarse sampling (1 s)."
+}

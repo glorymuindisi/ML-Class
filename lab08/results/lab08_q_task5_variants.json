@@ -1,0 +1,72 @@
+{
+  "backend": "fbgemm",
+  "variants": [
+    {
+      "variant": "baseline",
+      "accuracy_pct": 85.94,
+      "latency_p50_ms": 0.9294499999999999,
+      "latency_p95_ms": 1.2217699999999998,
+      "size_kb": 882.296875
+    },
+    {
+      "variant": "pruned",
+      "accuracy_pct": 83.56,
+      "latency_p50_ms": 0.937,
+      "latency_p95_ms": 1.1883649999999997,
+      "size_kb": 882.296875
+    },
+    {
+      "variant": "distilled",
+      "accuracy_pct": 84.18,
+      "latency_p50_ms": 0.8211999999999999,
+      "latency_p95_ms": 1.1197299999999997,
+      "size_kb": 224.796875
+    },
+    {
+      "variant": "dynamic_quant",
+      "accuracy_pct": 85.95,
+      "latency_p50_ms": 1.2262,
+      "latency_p95_ms": 1.65444,
+      "size_kb": 279.861328125
+    },
+    {
+      "variant": "static_quant",
+      "accuracy_pct": 85.93,
+      "latency_p50_ms": 1.2733499999999998,
+      "latency_p95_ms": 5.11456,
+      "size_kb": 232.0625
+    },
+    {
+      "variant": "pruned+quant",
+      "accuracy_pct": 83.63,
+      "latency_p50_ms": 1.20695,
+      "latency_p95_ms": 1.524915,
+      "size_kb": 279.861328125
+    },
+    {
+      "variant": "distilled+quant",
+      "accuracy_pct": 84.19,
+      "latency_p50_ms": 0.8549499999999999,
+      "latency_p95_ms": 1.0886899999999995,
+      "size_kb": 74.236328125
+    }
+  ],
+  "deployment_recommendations": {
+    "Cloud": {
+      "recommended_variant": "static_quant",
+      "reason": "High throughput and compact memory footprint with minimal accuracy loss under batch/server workloads."
+    },
+    "Edge": {
+      "recommended_variant": "pruned+quant",
+      "reason": "Balances low latency, smaller model size, and strong accuracy on resource-constrained edge CPUs."
+    },
+    "Mobile": {
+      "recommended_variant": "dynamic_quant",
+      "reason": "Fast on-device CPU execution and reduced linear weight footprint without complex calibration pipelines."
+    },
+    "TinyML": {
+      "recommended_variant": "distilled+quant",
+      "reason": "Smallest student capacity combined with quantization fits tight microcontroller flash/RAM budgets."
+    }
+  }
+}

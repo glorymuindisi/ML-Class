@@ -1,0 +1,12 @@
+{
+  "onnx_path": "lab08\\results\\lab08_cnn.onnx",
+  "max_abs_diff": 9.5367431640625e-07,
+  "tolerance": 0.0001,
+  "within_1e_4": true,
+  "onnxruntime_latency_ms": {
+    "p50_ms": 0.19805,
+    "p95_ms": 0.31778,
+    "p99_ms": 0.7358110000000005,
+    "mean_ms": 0.21587599999999998
+  }
+}

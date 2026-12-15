@@ -1,0 +1,12 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.11.8",
+  "torch": "2.3.1+cpu",
+  "logical_cpus": 8,
+  "torch_threads_default": 4,
+  "physical_cores": 4,
+  "ram_gb": 8.3,
+  "plugged_in": true,
+  "onnxruntime": "1.18.0"
+}

@@ -1,0 +1,20 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+enumerate(DataLoader)#_MultiProcessingDataLoaderIter...        26.74%       26.792s        26.77%       26.820s      28.563ms           939  
+autograd::engine::evaluate_function: ConvolutionBack...         0.07%      67.329ms        13.40%       13.422s       7.155ms          1876  
+                                   ConvolutionBackward0         0.05%      51.778ms        13.33%       13.355s       7.119ms          1876  
+                             aten::convolution_backward        13.18%       13.202s        13.28%       13.303s       7.091ms          1876  
+                                       aten::max_pool2d         0.03%      33.080ms        13.24%       13.270s       7.073ms          1876  
+                          aten::max_pool2d_with_indices        13.21%       13.237s        13.21%       13.237s       7.056ms          1876  
+     autograd::engine::evaluate_function: ReluBackward0         0.08%      80.631ms         9.95%        9.964s       3.541ms          2814  
+                                          ReluBackward0         0.07%      70.974ms         9.86%        9.883s       3.512ms          2814  
+                               aten::threshold_backward         9.79%        9.812s         9.79%        9.812s       3.487ms          2814  
+                                       aten::batch_norm         0.02%      23.632ms         8.53%        8.544s       4.554ms          1876  
+                                           aten::conv2d         0.04%      35.308ms         8.51%        8.523s       4.543ms          1876  
+                           aten::_batch_norm_impl_index         0.05%      51.766ms         8.50%        8.520s       4.542ms          1876  
+                                      aten::convolution         0.10%     103.387ms         8.47%        8.487s       4.524ms          1876  
+                                aten::native_batch_norm         8.36%        8.374s         8.45%        8.461s       4.510ms          1876  
+                                     aten::_convolution         0.06%      56.368ms         8.37%        8.384s       4.469ms          1876  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 100.192s

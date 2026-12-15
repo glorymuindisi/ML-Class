@@ -1,0 +1,51 @@
+{
+  "peak_gflops": 500.0,
+  "peak_bw_gbs": 50.0,
+  "ridge_flop_per_byte": 10.0,
+  "rows": [
+    {
+      "name": "matmul 128",
+      "ai": 21.333333333333332,
+      "gflops": 26.99037323037323,
+      "bound": "compute-bound",
+      "pct_of_peak_compute": 5.398074646074646
+    },
+    {
+      "name": "matmul 256",
+      "ai": 42.666666666666664,
+      "gflops": 72.62864069264069,
+      "bound": "compute-bound",
+      "pct_of_peak_compute": 14.525728138528137
+    },
+    {
+      "name": "matmul 512",
+      "ai": 85.33333333333333,
+      "gflops": 96.78058010203162,
+      "bound": "compute-bound",
+      "pct_of_peak_compute": 19.356116020406322
+    },
+    {
+      "name": "matmul 1024",
+      "ai": 170.66666666666666,
+      "gflops": 55.50946700166464,
+      "bound": "compute-bound",
+      "pct_of_peak_compute": 11.101893400332928
+    },
+    {
+      "name": "matmul 2048",
+      "ai": 341.3333333333333,
+      "gflops": 91.12168940262063,
+      "bound": "compute-bound",
+      "pct_of_peak_compute": 18.224337880524125
+    },
+    {
+      "name": "elementwise add",
+      "ai": 0.08333333333333333,
+      "gflops": 1.2289717740089403,
+      "bound": "memory-bound",
+      "achieved_bw_gbs": 14.747661288107285,
+      "pct_of_peak_bw": 29.495322576214573
+    }
+  ],
+  "threads": 8
+}
