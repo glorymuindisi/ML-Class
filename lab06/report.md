@@ -31,8 +31,8 @@ To guarantee the model stays well within the 5 MB storage limit and <= 50 ms lat
 
 # Lab 6 Report: Training Pipelines and Project Proposal
 
-**Student Name:** [Your Full Name]
-**Student ID:** [Your Student ID]
+**Student Name:** Glory Tendaishe Muindisi
+**Student ID:** 70642
 
 ## 1. YAML Pipeline, Checkpoints, and MLflow (Task 1)
 Training is driven by `lab06/configs/config.yaml` with fixed random seeds (`seed: 42`, `cudnn.deterministic = True`), model/optimizer/scheduler checkpoints saved to `lab06/results/checkpoints/`, and parameters, metrics, and artifacts logged to MLflow in `lab06/results/mlruns`.

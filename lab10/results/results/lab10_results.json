@@ -1,0 +1,68 @@
+{
+  "lab8_baseline_accuracy": 0.87,
+  "regression_threshold": 0.85,
+  "test_accuracy_1000": 0.47,
+  "regression_passed": false,
+  "latency_comparison": [
+    {
+      "concurrency": 1,
+      "offline_p50_ms": 0.7641,
+      "offline_p95_ms": 1.1042,
+      "offline_p99_ms": 1.3296,
+      "online_p50_ms": 0.5711,
+      "online_p95_ms": 1.063,
+      "online_p99_ms": 1.1421
+    },
+    {
+      "concurrency": 10,
+      "offline_p50_ms": 5.9402,
+      "offline_p95_ms": 6.4382,
+      "offline_p99_ms": 7.0361,
+      "online_p50_ms": 5.5283,
+      "online_p95_ms": 8.0545,
+      "online_p99_ms": 8.8275
+    },
+    {
+      "concurrency": 50,
+      "offline_p50_ms": 27.4834,
+      "offline_p95_ms": 39.3213,
+      "offline_p99_ms": 47.2192,
+      "online_p50_ms": 35.5844,
+      "online_p95_ms": 49.5481,
+      "online_p99_ms": 54.1195
+    },
+    {
+      "concurrency": 100,
+      "offline_p50_ms": 46.6218,
+      "offline_p95_ms": 63.1824,
+      "offline_p99_ms": 70.4357,
+      "online_p50_ms": 249.6387,
+      "online_p95_ms": 322.5648,
+      "online_p99_ms": 360.1871
+    }
+  ],
+  "drift_healthy": {
+    "ks_stat": 0.013882653061224492,
+    "ks_p_value": 3.054608044748587e-33,
+    "psi": 0.001278067540589806,
+    "alert": true,
+    "p_threshold": 0.01,
+    "psi_threshold": 0.2
+  },
+  "drift_shifted": {
+    "ks_stat": 0.6178647959183673,
+    "ks_p_value": 0.0,
+    "psi": 8.8458632628056,
+    "alert": true,
+    "p_threshold": 0.01,
+    "psi_threshold": 0.2
+  },
+  "retraining_policy": {
+    "consecutive_drift_alert_days": 3,
+    "accuracy_drop_threshold": 0.05
+  },
+  "hidden_technical_debt": [
+    "Training-serving preprocessing skew (Fashion-MNIST z-score normalization vs. [0, 1] API schema normalization and checkpoint coupling)",
+    "Silent data & environment drift (unmonitored input distribution shifts, OS/thread jitter, and lack of automated model/data lineage versioning)"
+  ]
+}
